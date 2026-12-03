@@ -42,11 +42,10 @@ These are desktop-browser numbers. They say nothing about a Raspberry Pi.
 
 ## Clean-room install
 
-A copy of the working tree without `.git`, `node_modules`, `dist`, and
-`test-results` was created in a temp directory. `npm ci`, `npm test` (55
-passed), and `npm run build` all succeeded. This validates installation from
-the committed lockfile; it is not a fresh `git clone` because the work is
-not yet committed.
+The public repository was cloned fresh into a temp directory. `npm ci`,
+`npm test` (55 passed), and `npm run build` all succeeded from the committed
+lockfile. GitHub Actions CI (`.github/workflows/ci.yml`) also passes:
+typecheck, unit tests, build, and Playwright smoke tests on Ubuntu.
 
 ## Test coverage map (Stage 0 subset)
 
