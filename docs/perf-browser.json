@@ -1,0 +1,18 @@
+{
+  "recordedAt": "2026-12-03T06:49:44.672Z",
+  "environment": "Playwright Chromium via installed Google Chrome, macOS arm64",
+  "canvas": "320x240 logical, 4:3",
+  "frameMs": {
+    "count": 122,
+    "p50": 16.699999999999818,
+    "p95": 16.799999999999955,
+    "p99": 16.800000000000182
+  },
+  "tuneCallMs": {
+    "count": 100,
+    "p50": 0,
+    "p95": 0.09999990463256836,
+    "p99": 0.2999999523162842
+  },
+  "note": "Browser-only measurement. Not Raspberry Pi data. Tune measures synchronous tune() call, not event-to-first-drawn-frame."
+}

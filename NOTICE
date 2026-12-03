@@ -1,0 +1,11 @@
+Cleviewer
+Copyright 2026 Joe Cox
+
+This product includes software developed by Joe Cox.
+
+Original assets in this repository (bitmap font glyphs, palette, channel
+artwork, and synthesized audio) are authored for Cleviewer and contain no
+third-party media.
+
+Build-time and test dependencies are distributed under their own licenses.
+See docs/DEPENDENCIES.md for the inventory.

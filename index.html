@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>cleviewer — Every screen deserves a second life.</title>
+<meta name="description" content="Cleviewer turns old televisions into programmable channels.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/src/ui/style.css">
+</head>
+<body>
+<main class="cleviewer-shell">
+  <header class="cleviewer-header">
+    <span class="wordmark">cleviewer</span>
+    <span class="tagline">Every screen deserves a second life.</span>
+  </header>
+
+  <section class="cleviewer-stage" aria-label="Television display">
+    <canvas id="screen" width="640" height="480" role="img"
+            aria-label="Cleviewer channel display"></canvas>
+  </section>
+
+  <div class="cleviewer-statusbar">
+    <span id="channel-title">THE GUIDE</span>
+    <span id="status" role="status" aria-live="polite">Ready</span>
+  </div>
+
+  <nav id="remote" class="cleviewer-remote-host" aria-label="Remote control"></nav>
+
+  <p class="cleviewer-help">
+    Keyboard: arrows, Enter, Esc (guide), 0–9, PageUp/PageDown, M mute, +/− volume.
+  </p>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
