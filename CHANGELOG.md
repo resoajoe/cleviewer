@@ -11,8 +11,12 @@ Keep a Changelog, and the project uses semantic versioning.
 - Original 16-color palette, four palette profiles, and original 8x8
   bitmap font with safe fallback.
 - Runtime-owned guide (CH 00), settings and calibration grid (CH 99).
-- Channels: THE CLOCK (CH 01), THE OBSERVATORY (CH 02), and the
-  HELLO WORLD SDK example (CH 42).
+- Channels: THE CLOCK (01), THE OBSERVATORY (02), THE JUKEBOX (03),
+  THE ARCADE (04), THE GALLERY (05), THE LAB (06), and the HELLO WORLD
+  SDK example (42).
+- Skippable station ident and expanded settings (input help, idle dim,
+  config export/reset).
+- Optional loopback read-only telemetry bridge and simulated fixture.
 - Normalized keyboard and on-screen remote input; global guide, back,
   mute, volume, channel and digit controls.
 - Channel lifecycle with deterministic seeded PRNG, injected clocks,
@@ -25,6 +29,5 @@ Keep a Changelog, and the project uses semantic versioning.
 
 ### Not yet included
 
-- Remaining P0 channels (Jukebox, Arcade, Gallery).
 - Raspberry Pi kiosk packaging and physical hardware validation.
-- P1 local status bridge and data channel.
+- P1 bulletin/weather/RSS channel and LAN remote pairing.

@@ -12,17 +12,18 @@ It borrows the interaction grammar of television. It is not a media playlist,
 a smart-TV dashboard, a kernel, a broadcast transmitter, or an implementation
 of broadcast teletext.
 
-> **Status: v0.1 feasibility prototype.** The browser runtime, SDK, guide,
-> clock, observatory, settings, and an example channel work and are tested.
-> The full P0 channel lineup, audio, and Raspberry Pi appliance packaging are
-> in progress. No physical hardware compatibility is claimed yet.
+> **Status: v0.1 browser candidate.** The complete P0 channel lineup runs in
+> the browser: guide, clock, observatory, jukebox, arcade, gallery, settings,
+> and an SDK example. The P1 loopback telemetry bridge and THE LAB channel are
+> implemented. Raspberry Pi appliance packaging and physical display tests
+> remain unverified.
 
 ---
 
 ## Try it in 30 seconds
 
 ```bash
-git clone <repository-url> cleviewer
+git clone https://github.com/resoajoe/cleviewer.git
 cd cleviewer
 npm install
 npm run dev
@@ -70,12 +71,18 @@ API and the exact steps. Channels are trusted build-time code, not a sandbox.
 - 320x240 logical framebuffer, curated 16-color palette, original bitmap font
 - Integer scaling with letterboxing, 4:3 preserved, configurable overscan
 - Runtime-owned guide (CH 00), settings and calibration grid (CH 99)
-- Channels: THE CLOCK (CH 01), THE OBSERVATORY (CH 02), example HELLO (CH 42)
+- Channels: CLOCK (01), OBSERVATORY (02), JUKEBOX (03), ARCADE (04),
+  GALLERY (05), THE LAB (06), and the HELLO WORLD example (42)
+- Skippable original station ident; no flashing
+- Synthesized audio with gesture gating, master mute, and bounded voices
 - Keyboard and on-screen remote through one normalized input API
 - Channel lifecycle: only the active channel renders; tuning tears down the
   previous channel and recovers to the guide on errors
+- Idle dimming, reduced motion, input help, config export/reset
 - Seeded deterministic PRNG, injected clocks, namespaced local storage
-- Unit, property-based, integration, and Playwright browser tests
+- Optional loopback read-only telemetry bridge; browser demo labels
+  simulated values unmistakably
+- Unit, property-based, soak, bridge, and Playwright browser tests
 
 ## Commands
 
@@ -85,6 +92,8 @@ npm run build      # typecheck + static production build
 npm test           # unit and integration tests
 npm run typecheck  # TypeScript only
 npm run smoke      # Playwright browser tests + screenshots + perf capture
+npm run capture    # record the 15-second demo video
+npm run bridge     # loopback static server + read-only /api/status
 npm run verify     # all of the above
 ```
 

@@ -30,7 +30,8 @@
 | Unexpected network/privacy leak | No telemetry, accounts, analytics, or external runtime dependencies; network interception test planned |
 | XSS through text rendering | Canvas rendering uses a bitmap font, not HTML; shell DOM uses textContent |
 | Physical/electrical harm | External video connections only; no CRT cabinet opening; no RF transmission |
-| Privileged helper abuse | No root runtime; P1 bridge is optional, loopback-only, read-only, no shell interpolation |
+| Privileged helper abuse | Bridge is loopback-only, read-only, no shell; static path traversal rejected |
+| Telemetry spoofing | Browser fixture is always labeled SIMULATED; bridge responses validated against schema |
 
 ## Out of scope for v0.1
 

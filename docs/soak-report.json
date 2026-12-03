@@ -1,0 +1,9 @@
+{
+  "simulatedHours": 2,
+  "frames": 216000,
+  "elapsedMs": 670,
+  "heapBeforeBytes": 13258464,
+  "heapAfterBytes": 13773496,
+  "heapDeltaBytes": 515032,
+  "note": "Accelerated simulation with fake screen. Not a real wall-clock soak."
+}

@@ -19,5 +19,6 @@
 
 ## P1
 
-- [ ] Optional loopback read-only status bridge
-- [ ] Real-vs-fixture schema parity tests; simulated values labeled
+- [x] Optional loopback read-only status bridge
+- [x] Parser, server, path traversal, and schema tests; simulated values labeled
+- [ ] Real-vs-OS tool comparison on a Raspberry Pi

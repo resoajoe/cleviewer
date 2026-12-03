@@ -7,11 +7,11 @@ this file must not invent usage.
 | Stage | Planning estimate | Observed use | Notes |
 |---|---:|---:|---|
 | 0 — Feasibility spike | 250 | Unknown | Runtime, SDK, guide, clock, observatory, settings, example channel, tests |
-| 1 — Stable core | 750 | Unknown | Not started |
-| 2 — Reference channels | 800 | Unknown | Not started |
-| 3 — CRT/deployment | 500 | Unknown | Not started |
-| 4 — SDK/P1 extras | 350 | Unknown | Not started |
-| 5 — Release hardening | 850 | Unknown | Not started |
+| 1 — Stable core | 750 | Unknown | Implemented in browser; Pi gates open |
+| 2 — Reference channels | 800 | Unknown | P0 lineup implemented in browser |
+| 3 — CRT/deployment | 500 | Unknown | Not started on hardware |
+| 4 — SDK/P1 extras | 350 | Unknown | Loopback bridge + THE LAB implemented |
+| 5 — Release hardening | 850 | Unknown | Underway: tests, docs, capture, audits |
 | Reserve | 500 | Unknown | |
 
 Owner: update observed usage from the Kiro dashboard at milestone gates.

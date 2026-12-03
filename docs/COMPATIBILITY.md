@@ -7,7 +7,8 @@ firmware and does not transmit RF.
 
 | Target | Status | Notes |
 |---|---|---|
-| macOS arm64, Google Chrome (Playwright) | Verified | 7 smoke tests; screenshots; performance sample |
+| macOS arm64, Google Chrome (Playwright) | Verified | 9 smoke tests; screenshots; performance sample |
+| Loopback telemetry bridge (macOS arm64, Node) | Verified | Status API, static serving, path traversal tests |
 
 ## Not yet verified
 

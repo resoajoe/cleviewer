@@ -14,6 +14,20 @@ npm run preview -- --host 127.0.0.1 --port 4173
 The `dist/` directory can be served by any static file server. Asset paths
 are relative, so a subpath deployment works.
 
+## Optional local bridge (P1)
+
+```bash
+npm run build
+npm run bridge
+```
+
+The bridge serves `dist/` on `http://127.0.0.1:8787` and exposes a
+read-only `/api/status` endpoint with CPU, memory, uptime, disk, and
+temperature when the OS provides them. It binds to loopback only, uses no
+shell, and never executes commands. Set `CLEVIEWER_BRIDGE_PORT` or
+`CLEVIEWER_DIST` to override defaults. Browser demos without the bridge
+show an explicitly simulated fixture in THE LAB.
+
 ## Raspberry Pi kiosk (unverified)
 
 The intended first target is a Raspberry Pi 4 Model B running Raspberry Pi

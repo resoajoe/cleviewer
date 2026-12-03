@@ -13,7 +13,9 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "smoke": "playwright test",
-    "verify": "npm run typecheck && npm test && npm run build && npm run smoke"
+    "verify": "npm run typecheck && npm test && npm run build && npm run smoke",
+    "capture": "npm run build && node scripts/capture.mjs",
+    "bridge": "node bridge/server.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
@@ -21,5 +23,22 @@
     "typescript": "5.9.3",
     "vite": "8.4.1",
     "vitest": "5.1.2"
-  }
+  },
+  "homepage": "https://cleviewer.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/resoajoe/cleviewer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/resoajoe/cleviewer/issues"
+  },
+  "keywords": [
+    "television",
+    "crt",
+    "raspberry-pi",
+    "canvas",
+    "retro",
+    "channel",
+    "sdk"
+  ]
 }

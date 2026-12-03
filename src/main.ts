@@ -4,10 +4,15 @@ import { Framebuffer } from "./display/screen";
 import { PALETTES, type PaletteProfile } from "./display/palette";
 import { InputQueue, createRemote } from "./input";
 import { createStorage } from "./storage";
+import { createSystemProvider } from "./providers/system";
 import { GuideView } from "./ui/guide";
 import { SettingsView, type SettingsState } from "./ui/settings";
 import clock from "./channels/clock";
 import observatory from "./channels/observatory";
+import jukebox from "./channels/jukebox";
+import arcade from "./channels/arcade";
+import gallery from "./channels/gallery";
+import lab from "./channels/lab";
 import hello from "../examples/hello-channel";
 
 const STORAGE_KEY = "settings";
@@ -16,7 +21,10 @@ const DEFAULTS: SettingsState = {
   overscanY: 8,
   palette: "color",
   reduceMotion: false,
+  idleMinutes: 0,
 };
+
+const IDLE_OPTIONS = [0, 1, 5, 10] as const;
 
 function loadSettings(): SettingsState {
   const raw = storage.get<Partial<SettingsState>>(STORAGE_KEY, {});
@@ -25,6 +33,9 @@ function loadSettings(): SettingsState {
     overscanY: validPercent(raw.overscanY) ? raw.overscanY : DEFAULTS.overscanY,
     palette: isPalette(raw.palette) ? raw.palette : DEFAULTS.palette,
     reduceMotion: typeof raw.reduceMotion === "boolean" ? raw.reduceMotion : DEFAULTS.reduceMotion,
+    idleMinutes: IDLE_OPTIONS.includes(raw.idleMinutes as (typeof IDLE_OPTIONS)[number])
+      ? (raw.idleMinutes as number)
+      : DEFAULTS.idleMinutes,
   };
 }
 
@@ -57,7 +68,15 @@ const runtime = new Runtime({
   screen: framebuffer,
   audio,
   storage,
-  channels: [clock, observatory, hello],
+  channels: [clock, observatory, jukebox, arcade, gallery, lab, hello],
+  providers: [
+    {
+      id: "settings",
+      read: async () => ({ ...settings }),
+    },
+    createSystemProvider(),
+  ],
+  playIdent: true,
   onStationChange: (_station, name) => {
     title.textContent = name;
     document.title = `cleviewer — ${name}`;
@@ -75,15 +94,48 @@ const guide = new GuideView(
   () => runtime.channelList,
   (station) => runtime.tune(station),
 );
-const settingsView = new SettingsView(settings, (next) => {
-  Object.assign(settings, next);
-  storage.set(STORAGE_KEY, settings);
-  framebuffer.setProfile({
-    overscanX: settings.overscanX,
-    overscanY: settings.overscanY,
-    palette: PALETTES[settings.palette],
-  });
-});
+const settingsView = new SettingsView(
+  settings,
+  (next) => {
+    Object.assign(settings, next);
+    storage.set(STORAGE_KEY, settings);
+    framebuffer.setProfile({
+      overscanX: settings.overscanX,
+      overscanY: settings.overscanY,
+      palette: PALETTES[settings.palette],
+    });
+    applyIdleDim();
+  },
+  {
+    onExport: () => {
+      const payload = {
+        app: "cleviewer",
+        version: 1,
+        settings,
+        highScore: storage.get("arcade:highScore", 0),
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "cleviewer-config.json";
+      link.click();
+      URL.revokeObjectURL(url);
+      status.textContent = "Config exported";
+    },
+    onReset: () => {
+      Object.assign(settings, DEFAULTS);
+      storage.set(STORAGE_KEY, settings);
+      framebuffer.setProfile({
+        overscanX: settings.overscanX,
+        overscanY: settings.overscanY,
+        palette: PALETTES[settings.palette],
+      });
+      applyIdleDim();
+      status.textContent = "Settings reset";
+    },
+  },
+);
 runtime.setGuideView(guide);
 runtime.setSettingsView(settingsView);
 
@@ -106,6 +158,24 @@ function present(): void {
   requestAnimationFrame(present);
 }
 
+// Idle dimming is a shell concern; channels keep running normally.
+let lastActivity = performance.now();
+function noteActivity(): void {
+  lastActivity = performance.now();
+  screenCanvas.style.filter = "";
+}
+function applyIdleDim(): void {
+  if (settings.idleMinutes === 0) {
+    screenCanvas.style.filter = "";
+    return;
+  }
+  const idleMs = performance.now() - lastActivity;
+  screenCanvas.style.filter = idleMs > settings.idleMinutes * 60_000 ? "brightness(0.35)" : "";
+}
+window.addEventListener("keydown", noteActivity);
+window.addEventListener("pointerdown", noteActivity);
+window.setInterval(applyIdleDim, 1000);
+
 runtime.start();
 present();
 
@@ -115,5 +185,6 @@ Object.assign(window, {
     tune: (n: number) => runtime.tune(n),
     station: () => runtime.currentStation,
     channels: () => runtime.channelList,
+    identDone: () => runtime.identComplete,
   },
 });

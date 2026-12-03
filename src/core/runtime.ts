@@ -10,6 +10,7 @@ import {
   validateManifests,
 } from "../sdk";
 import type { Storage } from "../sdk";
+import { renderIdent } from "../ui/ident";
 
 export type StationId = number;
 
@@ -26,6 +27,8 @@ export interface RuntimeOptions {
   readonly onStationChange?: (station: StationId, title: string) => void;
   readonly onStatus?: (message: string) => void;
   readonly onError?: (channelId: string, error: unknown) => void;
+  /** Show a brief skippable station ident before the guide. */
+  readonly playIdent?: boolean;
 }
 
 export const GUIDE_STATION = 0;
@@ -71,6 +74,9 @@ export class Runtime {
   private guideView: BuiltInView | null = null;
   private settingsView: BuiltInView | null = null;
   private readonly pendingActions: InputAction[] = [];
+  private readonly playIdent: boolean;
+  private identRemainingMs = 0;
+  private static readonly IDENT_DURATION_MS = 1400;
 
   constructor(options: RuntimeOptions) {
     this.screen = options.screen;
@@ -81,6 +87,7 @@ export class Runtime {
     this.onStationChange = options.onStationChange;
     this.onStatus = options.onStatus;
     this.onError = options.onError;
+    this.playIdent = options.playIdent ?? false;
 
     for (const provider of options.providers ?? []) {
       this.providers.set(provider.id, provider);
@@ -112,6 +119,10 @@ export class Runtime {
     return this.station;
   }
 
+  get identComplete(): boolean {
+    return this.identRemainingMs <= 0;
+  }
+
   get channelList(): ReadonlyArray<{ number: StationId; title: string; description: string }> {
     return this.orderedStations.map((number) => {
       if (number === GUIDE_STATION) {
@@ -133,7 +144,11 @@ export class Runtime {
     if (this.running) return;
     this.running = true;
     this.lastMono = this.monotonic();
-    this.tune(GUIDE_STATION);
+    if (this.playIdent && !this.storage.get("seenIdent", false)) {
+      this.identRemainingMs = Runtime.IDENT_DURATION_MS;
+    } else {
+      this.tune(GUIDE_STATION);
+    }
     const loop = (nowMs: number) => {
       if (!this.running) return;
       const delta = Math.min(MAX_DELTA_MS, Math.max(0, nowMs - this.lastMono));
@@ -153,6 +168,19 @@ export class Runtime {
 
   /** One deterministic frame. Public for tests. */
   step(deltaMs: number): void {
+    if (this.identRemainingMs > 0) {
+      if (this.pendingActions.length > 0) {
+        this.pendingActions.length = 0;
+        this.finishIdent();
+      } else {
+        const progress = 1 - this.identRemainingMs / Runtime.IDENT_DURATION_MS;
+        renderIdent(this.screen, progress);
+        this.identRemainingMs -= deltaMs;
+        if (this.identRemainingMs <= 0) this.finishIdent();
+        return;
+      }
+    }
+
     this.handleActions(this.pendingActions.splice(0));
     const wallTime = this.now();
     const frame: Frame = {
@@ -249,6 +277,12 @@ export class Runtime {
       this.digitTimer = null;
       if (Number.isInteger(target)) this.tune(target);
     }, DIGIT_TIMEOUT_MS);
+  }
+
+  private finishIdent(): void {
+    this.identRemainingMs = 0;
+    this.storage.set("seenIdent", true);
+    this.tune(GUIDE_STATION);
   }
 
   private tuneRelative(step: number): void {

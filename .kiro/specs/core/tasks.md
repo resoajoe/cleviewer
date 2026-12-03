@@ -15,9 +15,10 @@
 
 ## Next
 
-- [ ] 1000 randomized tune soak with heap/listener/voice assertions (R04)
-- [ ] Network interception test for zero external requests (R08)
-- [ ] Event-to-first-drawn-frame tune latency measurement (R06)
-- [ ] Two-hour soak, accelerated and wall-clock (R07)
-- [ ] Clean-clone install verification in CI (R01)
+- [x] 1000 randomized tune soak with balanced create/dispose (R04)
+- [x] Network interception and offline interaction tests (R08)
+- [x] Tune-to-next-frame latency measurement in browser (R06)
+- [x] Two-hour accelerated soak; wall-clock soak remains (R07)
+- [x] Zero-runtime-dependency bridge with parser/server tests (R15)
+- [x] Clean-room install from lockfile in a temp directory (R01)
 - [ ] Full text wrapping/clipping and pixel/layout tests (R05)

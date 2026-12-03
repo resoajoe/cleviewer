@@ -7,16 +7,16 @@
 - [x] CH 42 HELLO WORLD example channel
 - [x] CH 00 guide and CH 99 settings/calibration
 
-## P0 remaining
+## P0 completed in browser
 
-- [ ] CH 03 THE JUKEBOX: seeded synthesis, spectrum, mute discipline
-- [ ] CH 04 THE ARCADE: one complete original game, pause/resume, scores
-- [ ] CH 05 THE GALLERY: generative compositions and motion controls
-- [ ] Settings: input help, idle/dim timeout, reset/export config
-- [ ] Brief original station ident, skippable, no flashing
-- [ ] Channel-specific screenshots and interaction tests
+- [x] CH 03 THE JUKEBOX: seeded synthesis, spectrum, mute discipline
+- [x] CH 04 THE ARCADE: one complete original game, pause/resume, scores
+- [x] CH 05 THE GALLERY: generative compositions and motion controls
+- [x] Settings: input help, idle/dim timeout, reset/export config
+- [x] Brief original station ident, skippable, no flashing
+- [x] Channel-specific screenshots and interaction tests
 
-## P1 (only after P0 quality)
+## P1
 
-- [ ] CH 06 THE LAB with typed local bridge provider
+- [x] CH 06 THE LAB with typed local bridge provider and simulated fixture
 - [ ] CH 07 THE BULLETIN with constrained optional provider
